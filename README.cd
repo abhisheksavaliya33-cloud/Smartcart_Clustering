@@ -1,2 +1,84 @@
-# readme commit
+# 🛒 SmartCart Customer Segmentation
+
+## 📌 Project Overview
+
+An **unsupervised machine learning project** that segments customers into groups based on their demographic, purchasing, and behavioral characteristics. The goal is to identify meaningful customer segments for better customer analysis and targeted marketing.
+
+## 🔍 EDA Performed
+
+* Dataset shape and basic data inspection
+* Missing-value analysis
+* Feature distributions and pair plots
+* Correlation analysis using a heatmap
+* Outlier detection and removal
+* Cluster visualization using 2D/3D PCA
+
+## ⚙️ Feature Engineering
+
+Created meaningful customer-level features:
+
+* **Age** — calculated from `Year_Birth`
+* **Customer Tenure** — calculated from customer joining date
+* **Total Spending** — combined spending across product categories
+* **Total Children** — combined `Kidhome` and `Teenhome`
+* **Education Groups** — Undergraduate, Graduate, Postgraduate
+* **Living With** — Partner / Alone
+
+Also removed redundant columns and performed:
+
+* One-Hot Encoding for categorical features
+* StandardScaler for feature scaling
+* PCA for dimensionality reduction
+
+## 🤖 Models Used
+
+### 1. K-Means Clustering
+
+* `n_clusters = 4`
+* `random_state = 42`
+
+### 2. Agglomerative Clustering
+
+* `n_clusters = 4`
+* `linkage = "ward"`
+
+## 📊 Model Evaluation
+
+Since this is **clustering**, classification accuracy is not applicable.
+
+The following metrics/methods were used:
+
+* **WCSS (Within-Cluster Sum of Squares)** → used with the Elbow Method to select the number of clusters.
+* **Silhouette Score** → used to evaluate how well-separated and cohesive the clusters are.
+* **PCA explained variance** → used to understand the information retained after dimensionality reduction.
+
+The analysis selected **4 customer clusters**.
+
+> A higher Silhouette Score generally indicates better-defined clusters, while lower WCSS indicates more compact clusters. The notebook uses these metrics for cluster evaluation rather than accuracy.
+
+## 🛠️ Technologies
+
+* Python
+* Pandas
+* NumPy
+* Matplotlib
+* Seaborn
+* Scikit-learn
+* PCA
+* K-Means
+* Agglomerative Clustering
+* Kneed
+
+## 📁 Project Files
+
+```text
+SmartCart-Customer-Segmentation/
+│
+├── smartcart_clustering.ipynb
+├── README.md
+└── .gitignore
+```
+
+**Dataset is not included in the repository.**
+
 
